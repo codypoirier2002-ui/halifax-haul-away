@@ -2,7 +2,8 @@
 
 Price the cleanup on the property and the trips to unload separately. A trip costs crew time, vehicle use and disposal fees.
 
-[Download the free calculator](https://github.com/codypoirier2002-ui/halifax-haul-away/releases/latest/download/halifax-haul-away.html) and open the HTML file in a browser. It works offline.
+- **Price a whole cleanup in your browser.** Enter on-site hours, dump runs, vehicle costs and your target margin for an instant estimate. [Open the free leaf cleanup pricing calculator](https://groundwork-leaf-cleanup-calculator.codypoirier140.chatgpt.site/)
+- **Price the haul-away portion offline.** Use the Halifax calculator when the facility charges by weight or has a minimum per visit. Download the HTML file and open it in a browser. [Download the free haul-away calculator](https://github.com/codypoirier2002-ui/halifax-haul-away/releases/latest/download/halifax-haul-away.html)
 
 ## Before you quote
 
@@ -24,6 +25,8 @@ These are sample figures. Use the rate and minimum from your receiving facility.
 
 For a 25% gross margin, divide the cost by 0.75. Include the on-site work separately when you prepare the quote.
 
+To use this example in the online calculator, enter **2 dump runs**, **35 minutes per run**, a **CAD $48 whole-crew hourly cost**, **CAD $12.60 in vehicle costs per run** and **CAD $28 in dump fees per run**. Add the hours the crew spends on the property in the on-site field. The calculator adds the driving time for you.
+
 ## Quote the whole cleanup
 
-The Seasonal Cleanup Quote Kit adds on-site labour, supplies, equipment, contingency and a printable customer estimate. It’s an offline download for US$10 from Groundwork Field Tools. [View the kit on Contra](https://contra.com/products/Exo0cF4E-seasonal-cleanup-quote-kit-for-lawn-care)
+The Seasonal Cleanup Quote Kit includes a printable estimate you can give the customer. The offline download costs US$10 once. [See what’s included](https://contra.com/products/Exo0cF4E-seasonal-cleanup-quote-kit-for-lawn-care) · [Buy the kit on Contra](https://contra.com/payment-link/Z3fBtMpc-seasonal-cleanup-quote-kit-for-lawn-care)
