@@ -29,6 +29,6 @@ To use this example in the online calculator, enter **2 dump runs**, **35 minute
 
 ## Quote the whole cleanup
 
-The Seasonal Cleanup Quote Kit includes a printable estimate you can give the customer. In the kit’s example, the crew collects leaves, sweeps the walks and driveway, and hauls away up to two trailer loads for CAD $448.22 before tax. The estimate spells out what counts as extra work. [View the sample customer estimate (one-page PDF)](output/pdf/seasonal-cleanup-sample-estimate.pdf)
+The Seasonal Cleanup Quote Kit includes a printable estimate you can give the customer. In the kit’s example, the crew collects leaves, sweeps the walks and driveway, and hauls away up to two trailer loads for CAD $448.22 before tax. The estimate spells out what counts as extra work. [Download the sample customer estimate (one-page PDF)](https://github.com/codypoirier2002-ui/halifax-haul-away/releases/download/v1.0.2/seasonal-cleanup-sample-estimate.pdf)
 
 The kit runs offline and costs US$10 once. [See what’s included](https://contra.com/products/Exo0cF4E-seasonal-cleanup-quote-kit-for-lawn-care) · [Buy the kit on Contra](https://contra.com/payment-link/Z3fBtMpc-seasonal-cleanup-quote-kit-for-lawn-care)
