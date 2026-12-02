@@ -24,6 +24,7 @@
   fieldset { border:0; margin:0 0 1rem; padding:0; min-width:0; }
   legend { font-weight:800; margin-bottom:.5rem; padding:0; }
   .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+  .fields + label { margin-top:.8rem; }
   label { display:flex; flex-direction:column; gap:.25rem; font-size:.93rem; font-weight:650; }
   input { min-width:0; width:100%; padding:.55rem .7rem; color:var(--ink); font:inherit; border:1px solid #76877b; background:white; border-radius:.45rem; }
   :focus-visible { outline:3px solid #a35e1e; outline-offset:3px; }
@@ -72,7 +73,11 @@
             <label>Minimum per visit (CAD)<input name="minimum" type="number" min="0" max="100000" step="any" value="25" required></label>
             <label>Fixed fee per visit (CAD)<input name="flatFee" type="number" min="0" max="100000" step="any" value="3" required></label>
           </div>
-          <p class="small">The starting rates are examples. For uneven loads, check the facility fee for each trip separately.</p>
+          <label>Individual load weights (kg, optional)
+            <input id="load-weights" type="text" placeholder="100, 300" aria-describedby="weight-help weight-error">
+          </label>
+          <p class="small" id="weight-help">For uneven loads, separate the weights with commas. Enter 1200 kg as 1200. Leave blank to use the same weight for every load. Rates shown are examples.</p>
+          <p class="small" id="weight-error" role="status" hidden></p>
         </fieldset>
         <button type="reset">Reset sample</button>
       </form>
@@ -109,18 +114,32 @@
   </section>
 </main>
 <script>
-  function calculate({loads, minutes, crewRate, distance, vehicleRate, margin, weight, tonneRate, minimum, flatFee}) {
+  function targetPriceCents(totalCents, margin) {
+    // Express the margin as a decimal fraction so a whole-cent price stays exact.
+    // A validated margin is between 0 and 99; very small numbers may use e-notation.
+    const [coefficient, exponent = "0"] = String(margin).split("e");
+    const [whole, fraction = ""] = coefficient.split(".");
+    const scale = 10n ** BigInt(fraction.length - Number(exponent));
+    const hundred = 100n * scale;
+    const retained = hundred - BigInt(whole + fraction);
+    return Number((BigInt(totalCents) * hundred + retained - 1n) / retained);
+  }
+
+  function calculate({loads, minutes, crewRate, distance, vehicleRate, margin, weight = 0, tonneRate, minimum, flatFee, weights}) {
     const crewTime = loads * minutes;
     const cents = amount => Math.round(amount * 100 + 1e-9);
     const labour = cents(crewTime / 60 * crewRate);
     const vehicle = cents(loads * distance * vehicleRate);
-    const disposal = loads * cents(Math.max(weight / 1000 * tonneRate, minimum) + flatFee);
+    const visitFee = kg => cents(Math.max(kg / 1000 * tonneRate, minimum) + flatFee);
+    const disposal = weights ? weights.reduce((sum, kg) => sum + visitFee(kg), 0) : loads * visitFee(weight);
     const total = labour + vehicle + disposal;
-    const price = Math.max(0, Math.ceil(total * 100 / (100 - margin) - 1e-9));
+    const price = targetPriceCents(total, margin);
     return {crewTime, labour, vehicle, disposal, total, price};
   }
 
   const form = document.querySelector("#inputs");
+  const individualWeights = document.getElementById("load-weights");
+  const weightError = document.getElementById("weight-error");
   const display = new Intl.NumberFormat("en-CA", {minimumFractionDigits:2, maximumFractionDigits:2});
   const numbers = new Intl.NumberFormat("en-CA", {maximumFractionDigits:2});
   const money = cents => "CAD $" + display.format(cents / 100);
@@ -128,13 +147,32 @@
   const outputs = ["crewTime", "labour", "vehicle", "disposal", "total", "price"];
 
   function update() {
+    const loads = form.elements.loads.valueAsNumber;
+    individualWeights.disabled = loads === 0;
+    const list = individualWeights.disabled ? "" : individualWeights.value.trim();
+    form.elements.weight.disabled = loads === 0 || list !== "";
+    let weights;
+    let error = "";
+    if (list) {
+      const entries = list.split(",").map(value => value.trim());
+      weights = entries.map(Number);
+      if (entries.some((value, i) => !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) || weights[i] > 100000)) {
+        error = "Enter weights from 0 to 100,000 kg using digits and a decimal point. Separate trips with commas.";
+      } else if (Number.isInteger(loads) && entries.length !== loads) {
+        error = "Enter exactly one weight per trip, or change the number of loads.";
+      }
+    }
+    individualWeights.setCustomValidity(error);
+    individualWeights.setAttribute("aria-invalid", String(Boolean(error)));
+    weightError.textContent = error;
+    weightError.hidden = !error;
     if (!form.checkValidity()) {
       for (const id of outputs) set(id, "—");
-      set("basis", "Enter a valid number in each field.");
+      set("basis", error || "Enter a valid number in each field.");
       return;
     }
     const values = Object.fromEntries([...new FormData(form)].map(([name, value]) => [name, Number(value)]));
-    const result = calculate(values);
+    const result = calculate({...values, weights});
     for (const id of outputs) set(id, id === "crewTime" ? numbers.format(result[id]) + " min" : money(result[id]));
     set("basis", "Before tax · " + numbers.format(values.margin) + "% target gross margin");
   }
