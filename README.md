@@ -8,10 +8,22 @@ Price the cleanup on the property and the trips to unload separately. A trip cos
 ## Before you quote
 
 - **Leaving material at an eligible Halifax home.** Check the collection date, packaging and limits. Halifax’s household guide lists paper yard-waste bags, bundles and the green cart as options. Agree on the scope with the customer. [Halifax household sorting guide](https://cdn.halifax.ca/sites/default/files/documents/home-property/garbage-recycling-green-cart/sortingguide_household-eng-print.pdf)
-- **Taking material away.** Ask the receiving facility what it accepts from commercial haulers, its hours, minimum charge per visit, weight rate and any surcharges. Halifax’s council report documents Goodwood as a drop-off option for vegetative debris. Check current terms with the facility. [Halifax vegetative debris report](https://pub-halifax.escribemeetings.com/filestream.ashx?DocumentId=3170)
 - **Loads of different weights.** Enter one weight per trip in the offline calculator's optional individual weights field. It applies the minimum and fixed fee to each visit. Leave the list blank when all the loads weigh the same.
 
-## Worked example
+## Halifax C&D disposal fees
+
+Enter the rate for what will actually be on the trailer. These are the operator’s posted rates in Canadian dollars per metric tonne, checked December 1, 2026. Prices are subject to HST. [Halifax C&D tipping fees and hours](https://halifaxcdrecycling.ca/tipping-fees/)
+
+| Drop-off | Leaves alone or brush alone | Leaves and brush in the same load |
+| --- | ---: | ---: |
+| Goodwood, 16 Mills Drive | $87 | $137 |
+| Dartmouth, 188 Ross Road | $102 | $152 |
+
+Both sites charge a $3.75 environmental fee per visit. Their $13.75 minimum already includes it. In the offline calculator, enter **13.75** for the minimum and **3.75** for the fixed fee, then check **The posted minimum already includes the fixed fee**.
+
+For two brush-only trips to Goodwood, enter **87** for the weight fee and **100, 300** for the individual load weights. The 100 kg trip hits the $13.75 minimum. The 300 kg trip costs $26.10 by weight plus $3.75. Total disposal is **$43.60 before HST**. Check the operator’s rate sheet again when quoting.
+
+## Worked example with sample rates
 
 These are sample figures. Use the rate and minimum from your receiving facility.
 

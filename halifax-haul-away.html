@@ -27,6 +27,8 @@
   .fields + label { margin-top:.8rem; }
   label { display:flex; flex-direction:column; gap:.25rem; font-size:.93rem; font-weight:650; }
   input { min-width:0; width:100%; padding:.55rem .7rem; color:var(--ink); font:inherit; border:1px solid #76877b; background:white; border-radius:.45rem; }
+  .fee-option { flex-direction:row; align-items:center; gap:.55rem; margin-bottom:.8rem; }
+  .fee-option input { width:1.15rem; height:1.15rem; flex:none; accent-color:var(--green); }
   :focus-visible { outline:3px solid #a35e1e; outline-offset:3px; }
   button,.kit { display:inline-block; padding:.55rem .9rem; border-radius:.45rem; font:inherit; font-weight:750; }
   button { cursor:pointer; border:1px solid #76877b; background:white; color:var(--ink); }
@@ -73,6 +75,7 @@
             <label>Minimum per visit (CAD)<input name="minimum" type="number" min="0" max="100000" step="any" value="25" required></label>
             <label>Fixed fee per visit (CAD)<input name="flatFee" type="number" min="0" max="100000" step="any" value="3" required></label>
           </div>
+          <label class="fee-option"><input type="checkbox" name="minimumIncludesFee" value="1">The posted minimum already includes the fixed fee</label>
           <label>Individual load weights (kg, optional)
             <input id="load-weights" type="text" placeholder="100, 300" aria-describedby="weight-help weight-error">
           </label>
@@ -108,8 +111,8 @@
     <h2 id="dropOff">Before you choose a drop-off</h2>
     <ul>
       <li>At an eligible Halifax home, check the collection date, packaging and limits before promising curbside staging. <a href="https://cdn.halifax.ca/sites/default/files/documents/home-property/garbage-recycling-green-cart/sortingguide_household-eng-print.pdf">Halifax household sorting guide</a></li>
-      <li>For contractor haul-away, ask the receiving facility about accepted material, hours, per-visit minimums and surcharges. Halifax’s council report identifies a Goodwood drop-off option for vegetative debris. Check the current terms with the facility. <a href="https://pub-halifax.escribemeetings.com/filestream.ashx?DocumentId=3170">Halifax vegetative debris report</a></li>
-      <li>The charge per visit is the greater of the weight fee and the minimum, plus any fixed fee. Add crew and vehicle costs, then divide by one minus the target gross margin.</li>
+      <li>For leaves alone or brush alone, Halifax C&amp;D lists CAD $87 per tonne at Goodwood (16 Mills Drive) and $102 at Dartmouth (188 Ross Road). A load containing both leaves and brush uses the mixed rate of $137 or $152 per tonne respectively. Rates checked December 1, 2026. <a href="https://halifaxcdrecycling.ca/tipping-fees/">Check facility rates and hours</a></li>
+      <li>At either site, enter $13.75 for the minimum and $3.75 for the fixed fee, then check the box because the minimum includes that fee. For two brush-only loads of 100 kg and 300 kg at Goodwood, disposal comes to $13.75 + $29.85 = $43.60 before HST.</li>
     </ul>
   </section>
 </main>
@@ -125,12 +128,13 @@
     return Number((BigInt(totalCents) * hundred + retained - 1n) / retained);
   }
 
-  function calculate({loads, minutes, crewRate, distance, vehicleRate, margin, weight = 0, tonneRate, minimum, flatFee, weights}) {
+  function calculate({loads, minutes, crewRate, distance, vehicleRate, margin, weight = 0, tonneRate, minimum, flatFee, minimumIncludesFee = false, weights}) {
     const crewTime = loads * minutes;
     const cents = amount => Math.round(amount * 100 + 1e-9);
     const labour = cents(crewTime / 60 * crewRate);
     const vehicle = cents(loads * distance * vehicleRate);
-    const visitFee = kg => cents(Math.max(kg / 1000 * tonneRate, minimum) + flatFee);
+    const minimumCharge = minimumIncludesFee ? minimum : minimum + flatFee;
+    const visitFee = kg => cents(Math.max(kg / 1000 * tonneRate + flatFee, minimumCharge));
     const disposal = weights ? weights.reduce((sum, kg) => sum + visitFee(kg), 0) : loads * visitFee(weight);
     const total = labour + vehicle + disposal;
     const price = targetPriceCents(total, margin);
